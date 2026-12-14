@@ -21,7 +21,11 @@ export PYTHONPATH="$ROOT_DIR/packages/etl/src:$ROOT_DIR/packages/renderer/src${P
 if [ -f "$ROOT_DIR/apps/web/package.json" ]; then
   cd "$ROOT_DIR/apps/web"
   if [ ! -d node_modules ]; then
-    npm install --no-audit --no-fund --silent
+    if [ -f package-lock.json ]; then
+      npm ci --no-audit --no-fund --silent
+    else
+      npm install --no-audit --no-fund --silent
+    fi
   fi
   npm test -- --run
   npm run build

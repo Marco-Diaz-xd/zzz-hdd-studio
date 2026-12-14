@@ -10,5 +10,8 @@ output/
 *.webp
 !docs/**/*.png
 apps/web/public/data/*.json
+*.tsbuildinfo
 .xd-spec.json
+.xd-artifacts/
+.pi/
 AGENTS.md

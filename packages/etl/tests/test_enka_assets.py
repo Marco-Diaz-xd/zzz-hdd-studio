@@ -11,8 +11,10 @@ from zzz_hdd_etl.enka_assets import EnkaAssetResolver
 class TestEnkaAssetResolverInitialization:
     """Test EnkaAssetResolver can be instantiated."""
 
-    def test_resolver_with_valid_portrait(self):
-        resolver = EnkaAssetResolver(portrait_path="assets/portrait.png")
+    def test_resolver_with_valid_portrait(self, tmp_path):
+        portrait = tmp_path / "portrait.png"
+        portrait.write_bytes(b"fake-png-bytes")
+        resolver = EnkaAssetResolver(portrait_path=str(portrait))
         assert resolver is not None
 
     def test_resolver_default_portrait(self):
@@ -46,12 +48,16 @@ class TestEnkaAssetResolverDestructiveNullAndInvalid:
 class TestEnkaAssetResolverDestructiveBorders:
     """Border/edge case tests."""
 
-    def test_very_large_portrait_size(self):
-        resolver = EnkaAssetResolver(portrait_path="assets/large_portrait.png")
+    def test_very_large_portrait_size(self, tmp_path):
+        large = tmp_path / "large_portrait.png"
+        large.write_bytes(b"fake-large-png-bytes")
+        resolver = EnkaAssetResolver(portrait_path=str(large))
         assert resolver is not None
 
-    def test_webp_portrait_format(self):
-        resolver = EnkaAssetResolver(portrait_path="assets/portrait.webp")
+    def test_webp_portrait_format(self, tmp_path):
+        webp = tmp_path / "portrait.webp"
+        webp.write_bytes(b"fake-webp-bytes")
+        resolver = EnkaAssetResolver(portrait_path=str(webp))
         assert resolver is not None
 
 

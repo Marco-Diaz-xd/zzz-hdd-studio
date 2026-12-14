@@ -6,5 +6,6 @@ export default defineConfig({
   base: "./",
   test: {
     environment: "node",
+    globals: true,
   },
 });

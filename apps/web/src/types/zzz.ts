@@ -7,7 +7,7 @@ export interface AdditionalAbilityRules {
 export interface AgentRecord {
   id: string;
   name: string;
-  rarity: "S" | "A";
+  rarity: "S" | "A" | "B" | "C";
   element: string;
   specialty: string;
   faction: string;
@@ -23,7 +23,7 @@ export interface AgentRecord {
 export interface WEngineRecord {
   id: string;
   name: string;
-  rarity: "S" | "A" | "B";
+  rarity: "S" | "A" | "B" | "C";
   specialty: string;
   atkBase: number;
   secondaryStat: string;
