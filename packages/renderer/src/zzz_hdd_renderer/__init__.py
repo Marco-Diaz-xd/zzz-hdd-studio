@@ -1,1 +1,1 @@
-\"\"\"Renderer package for auto-centered ZZZ Spanish infographics.\"\"\"
+"""Renderer package for auto-centered ZZZ Spanish infographics."""

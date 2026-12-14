@@ -1,7 +1,11 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "zzz-hdd-studio"
 version = "0.1.0"
-description = "Open-source Zenless Zone Zero Spanish infographic generator, team synergy simulator, and beta diff tracker."
+description = "Open-source Zenless Zone Zero Spanish infographic generator, ZZZ thumbnail studio, team synergy simulator, and beta diff tracker."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -21,6 +25,9 @@ dev = [
 [project.scripts]
 zzz-etl = "zzz_hdd_etl.cli:main"
 zzz-card = "zzz_hdd_renderer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["packages/etl/src/zzz_hdd_etl", "packages/renderer/src/zzz_hdd_renderer"]
 
 [tool.pytest.ini_options]
 pythonpath = ["packages/etl/src", "packages/renderer/src"]
