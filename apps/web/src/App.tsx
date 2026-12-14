@@ -58,29 +58,31 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div>
-          <h1 className="brand-title">ZZZ H.D.D. Studio</h1>
-          <p className="brand-sub">
-            Sinergias 3/3 · Infografías en Español · Miniaturas Indexcast · Tracker Beta
-          </p>
+      <header className="header">
+        <div className="brand">
+          <span>H.D.D. // PHAETHON TERMINAL</span>
+          <h1>ZZZ H.D.D. Studio</h1>
+          <div className="hdd-status-strip">
+            <span className="hdd-dot" />
+            <span>SINERGIAS 3/3 · INFOGRAFÍAS ES · MINIATURAS INDEXCAST · TRACKER BETA</span>
+          </div>
         </div>
 
-        <nav className="tabs">
+        <nav className="nav-tabs">
           <button className={`tab-btn ${tab === "agents" ? "active" : ""}`} onClick={() => setTab("agents")}>
-            <Layers size={16} /> Agentes
+            <Layers size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} /> Agentes
           </button>
           <button className={`tab-btn ${tab === "team" ? "active" : ""}`} onClick={() => setTab("team")}>
-            <ShieldCheck size={16} /> Sinergia 3/3
+            <ShieldCheck size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} /> Sinergia 3/3
           </button>
           <button className={`tab-btn ${tab === "studio" ? "active" : ""}`} onClick={() => setTab("studio")}>
-            <Sparkles size={16} /> Estudio Gráfico
+            <Sparkles size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} /> Estudio Gráfico
           </button>
           <button className={`tab-btn ${tab === "wengines" ? "active" : ""}`} onClick={() => setTab("wengines")}>
-            <Swords size={16} /> W-Engines
+            <Swords size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} /> W-Engines
           </button>
           <button className={`tab-btn ${tab === "beta" ? "active" : ""}`} onClick={() => setTab("beta")}>
-            <Bell size={16} /> Tracker Beta
+            <Bell size={15} style={{ marginRight: 6, verticalAlign: "text-bottom" }} /> Tracker Beta
           </button>
         </nav>
       </header>
@@ -109,6 +111,11 @@ export function App() {
         {tab === "wengines" && <WEngineTable wengines={wengines} />}
         {tab === "beta" && <BetaChangelog diffs={diffs} />}
       </main>
+
+      <footer className="hdd-footer">
+        <span>NEW ERIDU // INTER-KNOT DATABASE · ROSTER DETERMINISTA EN ESPAÑOL</span>
+        <span>H.D.D. STUDIO // EXPORTACIÓN CLI &amp; NAVEGADOR</span>
+      </footer>
     </div>
   );
 }

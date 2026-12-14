@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { AgentRecord } from "../types/zzz";
 
 interface StudioPreviewProps {
@@ -16,7 +16,11 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
   const [grainOpacity, setGrainOpacity] = useState(0.05);
   const [kerningEm, setKerningEm] = useState(-0.05);
 
-  const accent = selectedAgent.accentColor || "#AECE32";
+  useEffect(() => {
+    setTitle(selectedAgent.name.toUpperCase());
+  }, [selectedAgent.id, selectedAgent.name]);
+
+  const accent = selectedAgent.accentColor || "#D8FA00";
 
   const cliCommand = useMemo(() => {
     if (mode === "passive") {
@@ -35,11 +39,15 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
     if (!ctx) return;
 
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#090b10");
-    grad.addColorStop(0.55, "#141824");
-    grad.addColorStop(1, "#06070a");
+    grad.addColorStop(0, "#060608");
+    grad.addColorStop(0.55, "#111116");
+    grad.addColorStop(1, "#050507");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
+
+    // Top ZZZ hazard stripe
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, w * 0.46, 8);
 
     ctx.fillStyle = `${accent}26`;
     ctx.beginPath();
@@ -54,6 +62,13 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
       }
     }
 
+    // ZZZ H.D.D. kicker tag
+    ctx.fillStyle = accent;
+    ctx.fillRect(64, 58, 250, 30);
+    ctx.fillStyle = "#070709";
+    ctx.font = "900 15px monospace";
+    ctx.fillText(mode === "passive" ? "H.D.D. // PASIVA NÚCLEO" : "ZZZ // GUÍA DE AGENTE", 78, 78);
+
     // 3-tone headline gradient
     const textGrad = ctx.createLinearGradient(60, 0, w * 0.6, 0);
     textGrad.addColorStop(0, accent);
@@ -61,14 +76,14 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
     textGrad.addColorStop(1, accent);
     ctx.fillStyle = textGrad;
     ctx.font = `900 ${mode === "passive" ? 84 : 76}px sans-serif`;
-    ctx.fillText(mode === "passive" ? selectedAgent.name.toUpperCase() : title, 64, 150);
+    ctx.fillText(mode === "passive" ? selectedAgent.name.toUpperCase() : title, 64, 166);
 
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = "300 28px sans-serif";
+    ctx.fillStyle = "#e4e4e7";
+    ctx.font = "700 26px sans-serif";
     ctx.fillText(
       mode === "passive" ? `${selectedAgent.element} · ${selectedAgent.specialty} · ${selectedAgent.faction}` : subtitle,
       64,
-      202
+      214
     );
 
     if (mode === "passive" && selectedAgent.passiveEs) {
@@ -206,20 +221,21 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
             />
           </label>
 
-          <button className="btn" onClick={exportCanvasPng}>
+          <button className="btn btn-primary" onClick={exportCanvasPng}>
             Descargar PNG desde Navegador
           </button>
 
           <code
             style={{
               display: "block",
-              padding: 10,
-              borderRadius: 10,
-              background: "#07090d",
-              border: "1px solid var(--border)",
+              padding: 12,
+              background: "#070709",
+              border: "1px solid var(--border-strong)",
+              borderLeft: `4px solid ${accent}`,
+              fontFamily: "var(--mono)",
               fontSize: "0.78rem",
               wordBreak: "break-all",
-              color: "#cbd5e1",
+              color: "#e4e4e7",
             }}
           >
             {cliCommand}
@@ -228,13 +244,19 @@ export function StudioPreview({ agents, selectedAgent, onSelectAgent }: StudioPr
       </div>
 
       <div className="card">
-        <h3 style={{ marginTop: 0 }}>Vista Previa en Vivo</h3>
+        <h3 style={{ marginTop: 0 }}>Vista Previa H.D.D. en Vivo</h3>
         <div
           className="studio-canvas"
           style={{
-            background: `radial-gradient(circle at 72% 45%, ${accent}33 0%, #0b0d14 64%, #050608 100%)`,
+            background: `radial-gradient(circle at 72% 45%, ${accent}33 0%, #0b0b0f 64%, #050507 100%)`,
           }}
         >
+          <div
+            className="studio-hazard-top"
+            style={{
+              background: `repeating-linear-gradient(-45deg, ${accent}, ${accent} 10px, #09090c 10px, #09090c 20px)`,
+            }}
+          />
           <div className="studio-halftone" style={{ opacity: halftoneOpacity }} />
           <div
             style={{

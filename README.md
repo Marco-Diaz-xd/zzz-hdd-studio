@@ -79,8 +79,14 @@ uv run zzz-card 1011 \
   --image-path ./path/to/anby.png \
   --text "Al golpear con Ataque Especial EX, inflige 35% más de Aturdimiento durante 12 s." \
   --watermark "H.D.D. STUDIO" \
+  --offset-x 0 \
+  --offset-y 0 \
+  --width 1920 \
+  --height 1080 \
   --out ./out
 ```
+
+Optional positioning/dimensions flags supported in both `passive` and `thumbnail` modes: `--offset-x` (default `0`), `--offset-y` (default `0`), `--width` (`1920` passive / `1280` thumbnail), `--height` (`1080` passive / `720` thumbnail).
 
 **1280x720 YouTube Thumbnail (`--mode thumbnail`)**
 
@@ -122,7 +128,7 @@ When `apps/web/public/data/*.json` is populated via `zzz-etl sync`, the web UI a
 #### Modules Included
 1. **Agentes (`AgentGrid`)**: Filter by attribute, specialty, and search query across names, factions, and Spanish passive text, then add directly to the team or open in the studio.
 2. **Simulador de Equipo 3/3 (`TeamSimulator`)**: Deterministic evaluation of **Additional Ability** triggers (`sameFaction`, `attributes`, `specialties`), active passive count (`activeCount / totalCount`), tactical role coverage (`dps`, `breakerOrAnomaly`, `supportOrDefense`), missing synergy hints, and ranked partner suggestions (`suggestPartners`).
-3. **Comparador W-Engine (`WEngineTable`)**: Sorts W-Engines by `atkBase` descending, calculates `deltaPct` against the base A-Rank reference (`55.2`), filters by tactical role (`dps`, `breakerOrAnomaly`, `supportOrDefense`), and displays secondary stats, Spanish effects, and recommended roles.
+3. **Comparador W-Engine (`WEngineTable`)**: Sorts W-Engines by `atkBase` descending, calculates `deltaPct` against the base A-Rank reference (`55.2` at Lv.1 or `624` automatically at Lv.60), filters by tactical role (`dps`, `breakerOrAnomaly`, `supportOrDefense`), and displays secondary stats, Spanish effects, and recommended roles.
 4. **Beta Diff (`BetaChangelog`)**: Structured change tracking (`entityName`, `field`, `oldValue -> newValue`, `versionFrom -> versionTo`) with live alert banners that auto-dismiss informational notices after 5 seconds while keeping `breaking` changes pinned.
 5. **Studio Preview (`StudioPreview`)**: Live interactive browser preview for passive cards and `16:9` thumbnails (`editorial`, `dreamy`, `glitch`), adjustable halftone/grain/kerning sliders, browser **Canvas PNG export**, and exact `zzz-card` CLI command generator.
 

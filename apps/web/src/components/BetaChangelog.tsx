@@ -5,6 +5,9 @@ interface BetaChangelogProps {
   diffs: BetaDiffRecord[];
 }
 
+const getToastKey = (item: BetaDiffRecord) =>
+  `${item.id}::${item.field}::${item.versionTo}::${item.newValue}`;
+
 export function BetaChangelog({ diffs }: BetaChangelogProps) {
   const [autoDismiss, setAutoDismiss] = useState(true);
   const [visibleToasts, setVisibleToasts] = useState<BetaDiffRecord[]>(diffs);
@@ -40,22 +43,27 @@ export function BetaChangelog({ diffs }: BetaChangelogProps) {
         {visibleToasts.length === 0 ? (
           <p style={{ color: "var(--muted)" }}>Sin alertas activas en pantalla.</p>
         ) : (
-          visibleToasts.map((item, idx) => (
-            <div
-              key={`${item.id}-${idx}`}
-              className={`toast-banner ${item.severity === "breaking" ? "toast-breaking" : ""}`}
-            >
-              <div>
-                <strong>{item.entityName}</strong> · {item.field} ({item.oldValue} → {item.newValue})
-              </div>
-              <button
-                className="btn"
-                onClick={() => setVisibleToasts((prev) => prev.filter((_, i) => i !== idx))}
+          visibleToasts.map((item) => {
+            const key = getToastKey(item);
+            return (
+              <div
+                key={key}
+                className={`toast-banner ${item.severity === "breaking" ? "toast-breaking" : ""}`}
               >
-                Cerrar
-              </button>
-            </div>
-          ))
+                <div>
+                  <strong>{item.entityName}</strong> · {item.field} ({item.oldValue} → {item.newValue})
+                </div>
+                <button
+                  className="btn"
+                  onClick={() =>
+                    setVisibleToasts((prev) => prev.filter((t) => getToastKey(t) !== key))
+                  }
+                >
+                  Cerrar
+                </button>
+              </div>
+            );
+          })
         )}
       </div>
 
@@ -67,9 +75,9 @@ export function BetaChangelog({ diffs }: BetaChangelogProps) {
               key={`${d.id}-hist-${idx}`}
               style={{
                 padding: 12,
-                borderRadius: 12,
                 background: "var(--surface-2)",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--border-strong)",
+                borderLeft: d.severity === "breaking" ? "4px solid var(--danger)" : "4px solid var(--accent)",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>

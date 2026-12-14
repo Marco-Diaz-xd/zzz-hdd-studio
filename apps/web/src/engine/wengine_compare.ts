@@ -13,7 +13,8 @@
 import type { WEngineRecord } from "../types/zzz";
 
 /** Rangos de W-Engine para referencia de cálculo deltaPct */
-const WENGINE_RANGO_A_BASE = 55.2; // ATK base típica de un W-Engine Rango A
+const WENGINE_RANGO_A_BASE = 55.2; // ATK base típica de un W-Engine Rango A (Nv. 1)
+const WENGINE_RANGO_A_BASE_LV60 = 624; // ATK base estándar de un W-Engine Rango A (Nv. 60)
 
 /** Mapeo de especialidades a roles para filtrado */
 type SpecialtyRoleMap = {
@@ -37,7 +38,8 @@ const DEFAULT_SPECIALTY_ROLES: SpecialtyRoleMap = {
  * @returns Arreglo de WEngineRecord enriquecido con deltaPct y rol sugerido
  */
 export function compareWEngines(
-  wengines: WEngineRecord[]
+  wengines: WEngineRecord[],
+  baseAtkOverride?: number
 ): Array<WEngineRecord & { deltaPct: number; suggestedRole?: string }> {
   if (!wengines || wengines.length === 0) {
     return [];
@@ -48,9 +50,14 @@ export function compareWEngines(
     (a, b) => b.atkBase - a.atkBase
   );
 
+  // Detectar escala (Nv. 1 vs Nv. 60) para no distorsionar deltaPct en datasets completos
+  const maxAtk = sorted[0]?.atkBase ?? 0;
+  const referenceBaseAtk =
+    baseAtkOverride ?? (maxAtk > 200 ? WENGINE_RANGO_A_BASE_LV60 : WENGINE_RANGO_A_BASE);
+
   // 2. Para cada W-Engine, calcular deltaPct frente al Rango A base
   const result = sorted.map((we) => {
-    const deltaPct = ((we.atkBase - WENGINE_RANGO_A_BASE) / WENGINE_RANGO_A_BASE) * 100;
+    const deltaPct = ((we.atkBase - referenceBaseAtk) / referenceBaseAtk) * 100;
 
     // 3. Determinar rol sugerido basándose en la especialidad
     const suggestedRole = determinarRolPorEspecialidad(we.specialty);

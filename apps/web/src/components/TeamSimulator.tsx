@@ -122,10 +122,10 @@ export function TeamSimulator({ roster, team, onChangeTeam }: TeamSimulatorProps
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                padding: "10px 12px",
-                borderRadius: 10,
+                padding: "10px 14px",
                 background: "var(--surface-2)",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--border-strong)",
+                borderLeft: "4px solid var(--accent)",
               }}
             >
               <div>

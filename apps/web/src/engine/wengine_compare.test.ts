@@ -293,4 +293,30 @@ describe("compareWEngines - casos borde y destructivos", () => {
     expect(result[1].atkBase).toBe(45.0);
     expect(result[2].atkBase).toBe(30.0);
   });
+
+  test("debe autoescalar referencia a Nv. 60 (624) cuando atkBase > 200", () => {
+    const result = compareWEngines([
+      {
+        id: "WE_SIG",
+        name: "Santuario de Granizo",
+        rarity: "S",
+        specialty: "Anomalía",
+        atkBase: 743,
+        secondaryStat: "Tasa CRIT +24%",
+        effectEs: "Efecto Nv60",
+      },
+      {
+        id: "WE_A60",
+        name: "Batería de Demara II",
+        rarity: "A",
+        specialty: "Aturdimiento",
+        atkBase: 624,
+        secondaryStat: "Impacto +15%",
+        effectEs: "Efecto base A Nv60",
+      },
+    ]);
+
+    expect(result[0].deltaPct).toBeCloseTo(((743 - 624) / 624) * 100, 2);
+    expect(result[1].deltaPct).toBe(0);
+  });
 });
