@@ -1,0 +1,80 @@
+{
+  "1111": {
+    "id": "1111",
+    "name": "Nicole",
+    "rarity": 4,
+    "element": "Ether",
+    "faction": "Random Play",
+    "icon": "UI_AvatarIcon_Nicole",
+    "sideIcon": "UI_SideIcon_Nicole",
+    "accent": "#8B00FF",
+    "accentExtra": "#9370DB",
+    "mindscape": "#4B0082"
+  },
+  "1211": {
+    "id": "1211",
+    "name": "Billy Kid",
+    "rarity": 4,
+    "element": "Fire",
+    "faction": "Belobog Industries",
+    "icon": "UI_AvatarIcon_Billy",
+    "sideIcon": "UI_SideIcon_Billy",
+    "accent": "#FF4500",
+    "accentExtra": "#FF8C00",
+    "mindscape": "#8B0000"
+  },
+  "1311": {
+    "id": "1311",
+    "name": "March 7th",
+    "rarity": 4,
+    "element": "Ice",
+    "faction": "Frost Guard",
+    "icon": "UI_AvatarIcon_March7",
+    "sideIcon": "UI_SideIcon_March7",
+    "accent": "#00CED1",
+    "accentExtra": "#20B2AA",
+    "mindscape": "#006666"
+  },
+  "1411": {
+    "id": "1411",
+    "name": "Dan Heng",
+    "rarity": 4,
+    "element": "Wind",
+    "faction": "The Erudition",
+    "icon": "UI_AvatarIcon_DanHeng",
+    "sideIcon": "UI_SideIcon_DanHeng",
+    "accent": "#FFD700",
+    "accentExtra": "#FFA500",
+    "mindscape": "#8B4513"
+  },
+  "1671": {
+    "id": "1671",
+    "name": "Silver Wolf",
+    "rarity": 5,
+    "element": "Quantum",
+    "faction": "Herta Academy",
+    "icon": "UI_AvatarIcon_SilverWolf",
+    "sideIcon": "UI_SideIcon_SilverWolf",
+    "accent": "#FFFFFF",
+    "accentExtra": "#E0E0E0",
+    "mindscape": "#B0B0B0"
+  },
+  "1011": {
+    "id": "1011",
+    "name": "Anby",
+    "rarity": 4,
+    "element": "Electric",
+    "faction": "Belobog Industries",
+    "Colors": {
+      "Accent": "#aece32",
+      "AccentExtra": "#dcfa22",
+      "Mindscape": "#dcfa22"
+    },
+    "Image": "/ui/zzz/IconRole01.png"
+  },
+  "top_level_colors": {
+    "accent": "#FF0000",
+    "accent_extra": "#00FF00",
+    "mindscape": "#0000FF"
+  }
+}
