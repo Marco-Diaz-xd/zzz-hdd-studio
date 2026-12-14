@@ -1,0 +1,27 @@
+[project]
+name = "zzz-hdd-studio"
+version = "0.1.0"
+description = "Open-source Zenless Zone Zero Spanish infographic generator, team synergy simulator, and beta diff tracker."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.28.0",
+    "pillow>=11.0.0",
+    "numpy>=2.1.0",
+    "playwright>=1.50.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[project.scripts]
+zzz-etl = "zzz_hdd_etl.cli:main"
+zzz-card = "zzz_hdd_renderer.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["packages/etl/src", "packages/renderer/src"]
+testpaths = ["packages/etl/tests", "packages/renderer/tests"]

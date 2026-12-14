@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+.cache/
+output/
+*.png
+*.webp
+!docs/**/*.png
+apps/web/public/data/*.json
+.xd-spec.json
+AGENTS.md
