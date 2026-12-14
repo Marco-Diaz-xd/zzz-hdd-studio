@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  {{CUSTOM_FONT_CSS}}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background: #07080b;
+    font-family: {{FONT_STACK}};
+    color: #ffffff;
+  }
+  .card {
+    position: relative;
+    width: {{WIDTH}}px;
+    height: {{HEIGHT}}px;
+    overflow: hidden;
+    background: radial-gradient(circle at 70% 42%, color-mix(in srgb, {{ACCENT}} 28%, #12151f) 0%, #090b10 64%, #050507 100%);
+  }
+  .bg-desat {
+    position: absolute;
+    inset: 0;
+    background-image: {{BG_IMAGE_CSS}};
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) brightness(0.24) contrast(1.2);
+    opacity: 0.78;
+  }
+  .bg-mindscape {
+    position: absolute;
+    inset: 0;
+    background-image: {{MINDSCAPE_CSS}};
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) contrast(1.1);
+    mix-blend-mode: lighten;
+    opacity: 0.2;
+  }
+  .bg-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, {{ACCENT}}66 0%, transparent 55%, {{ACCENT}}33 100%);
+    mix-blend-mode: screen;
+    opacity: 0.6;
+  }
+  .halftone-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.3px, transparent 1.3px);
+    background-size: 9px 9px;
+    opacity: 0.22;
+  }
+  .bg-giant-type {
+    position: absolute;
+    left: -20px;
+    bottom: -44px;
+    font-size: 240px;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.82;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .portrait-wrap {
+    position: absolute;
+    right: -2%;
+    top: 0;
+    bottom: 0;
+    width: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .portrait {
+    max-width: 100%;
+    max-height: 106%;
+    object-fit: contain;
+    object-position: {{ANCHOR_X}}% {{ANCHOR_Y}}%;
+    transform: translate({{OFFSET_X}}px, {{OFFSET_Y}}px) scale({{SCALE}});
+    filter: drop-shadow(-20px 18px 26px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 36px {{ACCENT}}aa);
+  }
+  .style-dreamy .portrait {
+    filter: drop-shadow(0 0 42px {{ACCENT}}dd) drop-shadow(0 0 14px rgba(255, 255, 255, 0.4));
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 65% 45%, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
+    pointer-events: none;
+  }
+  .overlay-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .copy-zone {
+    position: absolute;
+    left: 58px;
+    top: 66px;
+    width: 52%;
+    z-index: 5;
+    transform: skewY(-2deg);
+  }
+  .title {
+    display: block;
+    font-size: 112px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.88;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, {{ACCENT}} 0%, #ffffff 50%, {{ACCENT}} 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 22px {{ACCENT}}77);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 34px;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f8fafc;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.95);
+  }
+  .gear-row {
+    position: absolute;
+    left: 58px;
+    bottom: 48px;
+    z-index: 6;
+    display: flex;
+    gap: 16px;
+  }
+  .gear-pill {
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: rgba(12, 14, 20, 0.86);
+    border: 1px solid {{ACCENT}}99;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  }
+  .gear-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: {{ACCENT}};
+  }
+  .gear-value {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .watermark {
+    position: absolute;
+    right: 36px;
+    bottom: 24px;
+    z-index: 7;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  }
+  .halftone-global {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+    background-size: 7px 7px;
+    mix-blend-mode: overlay;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .film-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+  }
+</style>
+</head>
+<body>
+  <div class="card style-{{STYLE}}" style="--accent:{{ACCENT}};">
+    <div class="bg-desat"></div>
+    <div class="bg-mindscape"></div>
+    <div class="bg-tint"></div>
+    <div class="halftone-bg"></div>
+    <div class="bg-giant-type">{{BG_WORD}}</div>
+    <div class="portrait-wrap">
+      <img class="portrait" src="{{IMAGE_SRC}}" alt="{{TITLE}}">
+    </div>
+    {{OVERLAY_SVG}}
+    <div class="vignette"></div>
+    <div class="copy-zone">
+      <span class="title">{{TITLE}}</span>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+    {{GEAR_HTML}}
+    <div class="watermark">{{WATERMARK}}</div>
+    <div class="halftone-global"></div>
+    <div class="film-grain"></div>
+  </div>
+</body>
+</html>
