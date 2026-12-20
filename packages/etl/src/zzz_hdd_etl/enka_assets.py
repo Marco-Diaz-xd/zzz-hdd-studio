@@ -260,7 +260,7 @@ class EnkaAssetResolver:
 
     @staticmethod
     def _has_color_keys(entry: dict) -> bool:
-        """Devuelve True si el entry declara al menos un color oficial."""
+        """Devuelve True si el entry (o su subdict Colors) declara al menos un color oficial."""
         color_keys = (
             "accent",
             "accentColor",
@@ -274,7 +274,12 @@ class EnkaAssetResolver:
             "AccentExtra",
             "Mindscape",
         )
-        return any(isinstance(entry.get(k), str) and entry.get(k).strip() for k in color_keys)
+        if any(isinstance(entry.get(k), str) and entry.get(k).strip() for k in color_keys):
+            return True
+        colors = entry.get("Colors")
+        if isinstance(colors, dict):
+            return any(isinstance(colors.get(k), str) and colors.get(k).strip() for k in color_keys)
+        return False
 
     # ---------------------------------------------------------------- icons
 

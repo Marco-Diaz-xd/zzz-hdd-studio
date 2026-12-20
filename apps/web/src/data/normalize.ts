@@ -122,7 +122,7 @@ export function normalizeBetaDiffs(input: unknown): BetaDiffRecord[] {
 
     result.push({
       id,
-      entityName: String(raw.entityName ?? id).trim(),
+      entityName: String(raw.entityName ?? raw.entity_name ?? id).trim(),
       field: String(raw.field ?? "value").trim(),
       oldValue: formatVal(oldVal),
       newValue: formatVal(newVal),

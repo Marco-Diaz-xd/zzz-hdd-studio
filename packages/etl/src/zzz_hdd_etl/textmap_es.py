@@ -32,6 +32,9 @@ def sanitize_game_markup(text: str) -> str:
     result = re.sub(r"</color>", "", text)
     result = re.sub(r"<color[^>]*>", "", result)
     result = re.sub(r"</?[biu]>", "", result)
+    result = re.sub(r"<IconMap:[^>]*>", "", result)
+    result = result.replace("{M#r}{F#ra}", "r/ra").replace("{M#}{F#a}", "a")
+    result = result.replace("\u00a0", " ")
     result = result.replace("**", "").replace("__", "")
     result = re.sub(r"\s+", " ", result).strip()
 
@@ -115,6 +118,7 @@ class SpanishTextMap:
             data = json.load(f)
 
         # Estructura real de ZenlessData: {"TextMap": {"TextMap_ES": {clave: valor}}}
+        # o EnkaNetwork locs.json: {"es": {clave: valor}, "en": {...}}
         if isinstance(data, dict) and "TextMap" in data:
             inner = data["TextMap"]
             if isinstance(inner, dict):
@@ -122,6 +126,8 @@ class SpanishTextMap:
                     if isinstance(value, dict):
                         return value
                 return inner
+        if isinstance(data, dict) and isinstance(data.get("es"), dict):
+            return data["es"]
         if not isinstance(data, dict):
             raise json.JSONDecodeError("TextMap must be a JSON object", "", 0)
         return data

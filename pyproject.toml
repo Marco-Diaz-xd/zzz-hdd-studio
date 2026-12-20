@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zzz-hdd-studio"
-version = "0.1.0"
+version = "1.0.0"
 description = "Open-source Zenless Zone Zero Spanish infographic generator, ZZZ thumbnail studio, team synergy simulator, and beta diff tracker."
 readme = "README.md"
 requires-python = ">=3.11"

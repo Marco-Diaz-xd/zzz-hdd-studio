@@ -9,26 +9,33 @@
     width: {{WIDTH}}px;
     height: {{HEIGHT}}px;
     overflow: hidden;
-    background: #060608;
+    background: #0A0A0A;
     font-family: {{FONT_STACK}};
-    color: #ffffff;
+    color: #F0EDE4;
   }
   .card {
     position: relative;
     width: {{WIDTH}}px;
     height: {{HEIGHT}}px;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 70% 42%, color-mix(in srgb, {{ACCENT}} 26%, #141419) 0%, #09090d 64%, #050507 100%);
+    background: #0A0A0A;
   }
-  .hdd-grid {
+  .accent-slash {
     position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 38px 38px;
-    pointer-events: none;
+    top: 0;
+    right: -60px;
+    width: 56%;
+    height: 100%;
+    background: {{ACCENT}};
+    opacity: 0.25;
+    transform: skewX(-14deg);
+    border-left: 10px solid {{ACCENT}};
+  }
+  .style-dreamy .accent-slash {
+    background: radial-gradient(circle at 70% 45%, {{ACCENT}}aa 0%, transparent 70%);
+    opacity: 0.72;
+    border-left: none;
+    transform: none;
   }
   .bg-desat {
     position: absolute;
@@ -36,8 +43,8 @@
     background-image: {{BG_IMAGE_CSS}};
     background-size: cover;
     background-position: center;
-    filter: grayscale(100%) brightness(0.22) contrast(1.22);
-    opacity: 0.8;
+    filter: grayscale(100%) brightness(0.18) contrast(1.25);
+    opacity: 0.72;
   }
   .bg-mindscape {
     position: absolute;
@@ -45,87 +52,76 @@
     background-image: {{MINDSCAPE_CSS}};
     background-size: cover;
     background-position: center;
-    filter: grayscale(100%) contrast(1.12);
+    filter: grayscale(100%) contrast(1.18);
     mix-blend-mode: lighten;
     opacity: 0.22;
-  }
-  .bg-tint {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, {{ACCENT}}5e 0%, transparent 55%, {{ACCENT}}2c 100%);
-    mix-blend-mode: screen;
-    opacity: 0.58;
   }
   .halftone-bg {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.3px, transparent 1.3px);
-    background-size: 9px 9px;
-    opacity: 0.2;
+    background-image: radial-gradient(rgba(240, 237, 228, 0.28) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+    opacity: 0.26;
+    pointer-events: none;
   }
   .bg-giant-type {
     position: absolute;
-    left: -18px;
-    bottom: -36px;
-    font-size: 225px;
+    left: -14px;
+    bottom: -24px;
+    font-size: 235px;
     font-weight: 900;
-    letter-spacing: -0.06em;
-    line-height: 0.82;
+    font-style: italic;
+    letter-spacing: -0.05em;
+    line-height: 0.8;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.055);
+    color: rgba(240, 237, 228, 0.08);
     white-space: nowrap;
-    user-select: none;
+    pointer-events: none;
   }
   .top-hazard {
     position: absolute;
     top: 0;
     left: 0;
-    width: 44%;
-    height: 9px;
+    right: 0;
+    height: 12px;
     background: repeating-linear-gradient(
       -45deg,
-      {{ACCENT}},
-      {{ACCENT}} 14px,
-      #09090d 14px,
-      #09090d 28px
+      #FFE000,
+      #FFE000 18px,
+      #0A0A0A 18px,
+      #0A0A0A 36px
     );
-    z-index: 8;
+    border-bottom: 3px solid #0A0A0A;
+    z-index: 9;
   }
   .portrait-wrap {
     position: absolute;
     right: -1%;
-    top: 0;
+    top: 12px;
     bottom: 0;
     width: 58%;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: flex-end;
     overflow: hidden;
     z-index: 3;
   }
   .portrait {
     max-width: 100%;
-    max-height: 105%;
+    max-height: 102%;
     object-fit: contain;
     object-position: {{ANCHOR_X}}% {{ANCHOR_Y}}%;
     transform: translate({{OFFSET_X}}px, {{OFFSET_Y}}px) scale({{SCALE}});
-    filter: drop-shadow(-20px 18px 24px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 34px {{ACCENT}}9e);
+    filter: drop-shadow(-6px 0 0 #0A0A0A) drop-shadow(6px 0 0 #0A0A0A) drop-shadow(-12px 10px 0 {{ACCENT}});
   }
   .style-dreamy .portrait {
-    filter: drop-shadow(0 0 42px {{ACCENT}}dd) drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+    filter: drop-shadow(0 0 36px {{ACCENT}}) drop-shadow(0 0 12px rgba(240, 237, 228, 0.5));
   }
   .style-glitch .portrait {
     filter:
-      drop-shadow(-8px 0 0 rgba(0, 240, 255, 0.48))
-      drop-shadow(8px 0 0 rgba(255, 36, 98, 0.48))
-      drop-shadow(-20px 18px 24px rgba(0, 0, 0, 0.92));
-  }
-  .vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 65% 45%, transparent 40%, rgba(0, 0, 0, 0.78) 100%);
-    pointer-events: none;
-    z-index: 4;
+      drop-shadow(-10px 0 0 rgba(0, 200, 255, 0.78))
+      drop-shadow(10px 0 0 rgba(255, 46, 67, 0.78))
+      drop-shadow(-8px 8px 0 #0A0A0A);
   }
   .overlay-svg {
     position: absolute;
@@ -137,8 +133,8 @@
   }
   .copy-zone {
     position: absolute;
-    left: 56px;
-    top: 58px;
+    left: 52px;
+    top: 56px;
     width: 54%;
     z-index: 6;
     transform: skewY(-2deg);
@@ -146,94 +142,85 @@
   .kicker {
     display: inline-block;
     margin-bottom: 14px;
-    padding: 6px 16px;
-    background: {{ACCENT}};
-    color: #070709;
-    font-size: 14px;
+    padding: 7px 16px;
+    background: #FFE000;
+    color: #0A0A0A;
+    border: 3px solid #0A0A0A;
+    box-shadow: 4px 4px 0 #0A0A0A;
+    font-size: 16px;
     font-weight: 900;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
   }
   .title {
     display: block;
-    font-size: clamp(72px, 7.6vw, 108px);
+    font-size: clamp(74px, 7.8vw, 112px);
     font-weight: 900;
+    font-style: italic;
     letter-spacing: -0.05em;
     line-height: 0.88;
     text-transform: uppercase;
-    background: linear-gradient(90deg, {{ACCENT}} 0%, #ffffff 50%, {{ACCENT}} 100%);
+    background: linear-gradient(90deg, {{ACCENT}} 0%, #F0EDE4 50%, {{ACCENT}} 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 22px {{ACCENT}}66);
+    filter: drop-shadow(6px 6px 0 #0A0A0A);
   }
   .subtitle {
     display: inline-block;
     margin-top: 18px;
     padding: 8px 16px;
-    background: rgba(10, 10, 13, 0.88);
-    border-left: 5px solid {{ACCENT}};
-    font-size: 27px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    background: #F0EDE4;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 5px 5px 0 {{ACCENT}};
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #f8fafc;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78);
   }
   .gear-row {
     position: absolute;
-    left: 56px;
-    bottom: 44px;
+    left: 52px;
+    bottom: 42px;
     z-index: 6;
     display: flex;
     gap: 14px;
   }
   .gear-pill {
-    padding: 12px 22px 12px 18px;
-    background: rgba(10, 10, 13, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-left: 5px solid {{ACCENT}};
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+    padding: 10px 18px;
+    background: #F0EDE4;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 5px 5px 0 {{ACCENT}};
   }
   .gear-label {
-    font-family: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: {{ACCENT}};
+    color: #4A4842;
   }
   .gear-value {
-    margin-top: 4px;
+    margin-top: 3px;
     font-size: 20px;
-    font-weight: 800;
-    color: #f8fafc;
+    font-weight: 900;
+    color: #0A0A0A;
   }
   .watermark {
     position: absolute;
-    right: 34px;
+    right: 30px;
     bottom: 24px;
     z-index: 7;
     padding: 6px 14px;
-    background: rgba(10, 10, 13, 0.88);
-    border: 1px solid {{ACCENT}}88;
+    background: #FFE000;
+    color: #0A0A0A;
+    border: 3px solid #0A0A0A;
+    box-shadow: 4px 4px 0 #0A0A0A;
     font-size: 16px;
     font-weight: 900;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: {{ACCENT}};
-    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
-  }
-  .halftone-global {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
-    background-size: 7px 7px;
-    mix-blend-mode: overlay;
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 9;
   }
   .film-grain {
     position: absolute;
@@ -247,10 +234,9 @@
 </head>
 <body>
   <div class="card style-{{STYLE}}">
-    <div class="hdd-grid"></div>
     <div class="bg-desat"></div>
     <div class="bg-mindscape"></div>
-    <div class="bg-tint"></div>
+    <div class="accent-slash"></div>
     <div class="halftone-bg"></div>
     <div class="bg-giant-type">{{BG_WORD}}</div>
 
@@ -258,19 +244,17 @@
       <img class="portrait" src="{{IMAGE_SRC}}" alt="{{TITLE}}">
     </div>
 
-    <div class="vignette"></div>
     {{OVERLAY_SVG}}
     <div class="top-hazard"></div>
 
     <div class="copy-zone">
-      <div class="kicker">ZZZ // GUÍA DE AGENTE</div>
+      <div class="kicker">ZZZ · Guía de agente</div>
       <span class="title">{{TITLE}}</span>
       <div class="subtitle">{{SUBTITLE}}</div>
     </div>
 
     {{GEAR_HTML}}
     <div class="watermark">{{WATERMARK}}</div>
-    <div class="halftone-global"></div>
     <div class="film-grain"></div>
   </div>
 </body>

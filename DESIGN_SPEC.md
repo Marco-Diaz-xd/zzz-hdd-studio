@@ -40,3 +40,16 @@ Incorpora todas las técnicas de composición editorial estilo Zenless Zone Zero
 3. **Estudio Visual Interactivo (`src/components/StudioPreview.tsx`):**
    - Vista previa en vivo estilo Indexcast #1 & #2 (alternando modo Infografía de Pasiva y modo Miniatura ZZZ) con controles de tinte, semitonos, ruido, resplandor, kerning, texto 3-tonos, W-Engine/Discos y exportación directa a PNG desde navegador (`html-to-image` / `<canvas>` nativo sin backend).
 4. **4 Vistas Principales en `App.tsx`:** Base de Agentes, Compatibilidad & Simulador 3/3, Estudio Gráfico (Cards + Miniaturas), Comparador de W-Engines y Tracker Beta (diffs + notificaciones auto-desvanecibles o fijas para alertas críticas).
+
+## 5. Dirección Visual v1.0 (New Eridu Zine / Arte Conceptual & Personajes)
+Ver [docs/VISUAL_DIRECTION_ZZZ.md](docs/VISUAL_DIRECTION_ZZZ.md) para fuentes verificadas y tokens completos.
+- **Estilo:** revista hip-hop / zine callejero pegado a un CRT (Random Play / Sixth Street). Prohibido el look genérico de terminal hacker verde con scanlines en pantalla completa, glassmorphism o sombras difuminadas.
+- **Paleta y contraste:** Void Black `#0A0A0A` + Asphalt `#151519` alternando con fichas claras **Urban White `#F0EDE4`** (tinta `#0A0A0A`), Brand Yellow `#FFE000`, Impact Orange `#FF6B00`, Signal Red `#FF2E43` y un **acento dinámico único por agente**.
+- **Tipografía:** `Anton` (display condensada oblicua para titulares póster/Agent Record), `Chakra Petch` (UI legible y técnica) y `JetBrains Mono` (solo números tabulares/IDs/CLI).
+- **Detalles obligatorios:** contornos de tinta `2.5px`, sombras offset duras (`4px 4px 0 #0A0A0A`), semitonos Ben-Day puntuales en fondos/sombras, retratos reales `iconUrl` con efecto sticker + fallback geométrico limpio, interruptor **Mindscape M0 (B&N + color focal) / M3 (color completo)**, y `StudioPreview` con carga local de retrato PNG/WebP y exportación Canvas 1:1 respetando `halftoneOpacity`, `grainOpacity`, `kerningEm` y `style` (`editorial`, `dreamy`, `glitch`).
+
+## 6. Datos Reales, Beta Diff y CI v1.0
+- **`beta_diff` campo por campo:** normalizar dataclasses (`asdict`) y dicts antes de comparar, emitiendo cambios reales por campo (`name`, `element`, `faction`, `rarity`, `specialty`, `passive`, `stats`, `additional_ability_rules`, etc.), más altas/bajas, y cero falsos positivos entre `dict` y `AgentRecord`.
+- **Soporte de esquemas reales de Nanoka (`static.nanoka.cc`) + EnkaNetwork (`avatars.json` / `weapons.json` / `locs.json["es"]`) + `ZenlessData` TextMap ES:** soportar tanto el formato mock/legacy de tests como el formato real (`rank`, `type`, `element`, `camp`, `en`, `atk`, `sub`, `desc`, y detalle `/en/character/{id}.json`), con caché en disco y fallback silencioso si falla red.
+- **Tests herméticos:** `test_cli.py` no debe contaminar `apps/web/public/data/*.json` al correr `pytest`.
+- **CI + Pages con sync real:** `.github/workflows/ci-and-pages.yml` sincroniza datos reales (con fallback no bloqueante si falla el API externo) y soporta `workflow_dispatch` + `schedule` semanal.

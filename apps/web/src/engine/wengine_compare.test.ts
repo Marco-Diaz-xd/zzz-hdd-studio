@@ -319,4 +319,18 @@ describe("compareWEngines - casos borde y destructivos", () => {
     expect(result[0].deltaPct).toBeCloseTo(((743 - 624) / 624) * 100, 2);
     expect(result[1].deltaPct).toBe(0);
   });
+
+  test("debe mapear especialidades insensibles a mayúsculas, tildes y tipos crudos EN/ES", () => {
+    const result = compareWEngines([
+      { id: "W1", name: "Raw Cannon", rarity: "S", specialty: "cannon", atkBase: 713, secondaryStat: "ATQ", effectEs: "" },
+      { id: "W2", name: "Raw Stun", rarity: "A", specialty: "STUN", atkBase: 624, secondaryStat: "Impacto", effectEs: "" },
+      { id: "W3", name: "Raw Armorer", rarity: "S", specialty: "Armorer", atkBase: 684, secondaryStat: "DEF", effectEs: "" },
+      { id: "W4", name: "No Accent", rarity: "A", specialty: "anomalia", atkBase: 594, secondaryStat: "Maestría", effectEs: "" },
+    ]);
+    const byId = Object.fromEntries(result.map((r) => [r.id, r.suggestedRole]));
+    expect(byId.W1).toBe("dps");
+    expect(byId.W2).toBe("breakerOrAnomaly");
+    expect(byId.W3).toBe("supportOrDefense");
+    expect(byId.W4).toBe("breakerOrAnomaly");
+  });
 });

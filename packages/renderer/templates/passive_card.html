@@ -9,27 +9,33 @@
     width: {{WIDTH}}px;
     height: {{HEIGHT}}px;
     overflow: hidden;
-    background: #060608;
+    background: #0A0A0A;
     font-family: {{FONT_STACK}};
-    color: #f4f4f5;
+    color: #F0EDE4;
   }
   .card {
     position: relative;
     width: {{WIDTH}}px;
     height: {{HEIGHT}}px;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 74% 46%, color-mix(in srgb, {{ACCENT}} 22%, #141419) 0%, #09090c 58%, #050507 100%);
+    background: #0A0A0A;
   }
-  /* Fondo estructural H.D.D. */
-  .hdd-grid {
+  .accent-slab {
     position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-    background-size: 48px 48px;
-    pointer-events: none;
+    top: 0;
+    right: -80px;
+    width: 54%;
+    height: 100%;
+    background: {{ACCENT}};
+    opacity: 0.2;
+    transform: skewX(-12deg);
+    border-left: 10px solid {{ACCENT}};
+  }
+  .style-dreamy .accent-slab {
+    background: radial-gradient(circle at 60% 45%, {{ACCENT}}88 0%, transparent 72%);
+    opacity: 0.65;
+    border-left: none;
+    transform: none;
   }
   .bg-desat {
     position: absolute;
@@ -37,55 +43,31 @@
     background-image: {{BG_IMAGE_CSS}};
     background-size: cover;
     background-position: center;
-    filter: grayscale(100%) brightness(0.18) contrast(1.25);
-    opacity: 0.78;
-  }
-  .bg-tint {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(125deg, {{ACCENT}}44 0%, transparent 52%, {{ACCENT}}1f 100%);
-    mix-blend-mode: screen;
-    opacity: 0.6;
-  }
-  .bg-slash {
-    position: absolute;
-    top: -12%;
-    right: -6%;
-    width: 58%;
-    height: 124%;
-    background: linear-gradient(155deg, rgba(18, 18, 22, 0.86) 0%, rgba(10, 10, 13, 0.94) 100%);
-    border-left: 3px solid {{ACCENT}}66;
-    transform: skewX(-10deg);
-    pointer-events: none;
+    filter: grayscale(100%) brightness(0.16) contrast(1.25);
+    opacity: 0.65;
   }
   .bg-wordmark {
     position: absolute;
-    left: 42px;
-    bottom: 64px;
-    font-size: 210px;
+    left: 36px;
+    bottom: 24px;
+    font-size: 230px;
     font-weight: 900;
-    letter-spacing: -0.06em;
+    font-style: italic;
+    letter-spacing: -0.04em;
     line-height: 0.8;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.038);
+    color: rgba(240, 237, 228, 0.06);
     white-space: nowrap;
-    user-select: none;
     pointer-events: none;
   }
   .halftone-bg {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.4px, transparent 1.4px);
-    background-size: 10px 10px;
-    mask-image: radial-gradient(circle at 75% 48%, rgba(0,0,0,0.9) 0%, transparent 66%);
-    -webkit-mask-image: radial-gradient(circle at 75% 48%, rgba(0,0,0,0.9) 0%, transparent 66%);
+    background-image: radial-gradient(rgba(240, 237, 228, 0.26) 1.6px, transparent 1.6px);
+    background-size: 12px 12px;
+    mask-image: linear-gradient(110deg, transparent 22%, rgba(0, 0, 0, 0.9) 92%);
+    -webkit-mask-image: linear-gradient(110deg, transparent 22%, rgba(0, 0, 0, 0.9) 92%);
     opacity: 0.34;
-    pointer-events: none;
-  }
-  .vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 68% 48%, transparent 40%, rgba(0, 0, 0, 0.78) 100%);
     pointer-events: none;
   }
   .overlay-svg {
@@ -96,58 +78,43 @@
     pointer-events: none;
     z-index: 2;
   }
-  /* Franjas tácticas y retículas H.D.D. */
   .top-hazard {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 10px;
+    height: 16px;
     background: repeating-linear-gradient(
       -45deg,
-      {{ACCENT}},
-      {{ACCENT}} 18px,
-      #0a0a0d 18px,
-      #0a0a0d 36px
+      #FFE000,
+      #FFE000 22px,
+      #0A0A0A 22px,
+      #0A0A0A 44px
     );
-    z-index: 8;
+    border-bottom: 4px solid #0A0A0A;
+    z-index: 9;
   }
-  .reticle {
-    position: absolute;
-    width: 34px;
-    height: 34px;
-    border-color: {{ACCENT}}cc;
-    border-style: solid;
-    z-index: 8;
-    pointer-events: none;
-  }
-  .ret-tl { top: 26px; left: 26px; border-width: 3px 0 0 3px; }
-  .ret-tr { top: 26px; right: 26px; border-width: 3px 3px 0 0; }
-  .ret-bl { bottom: 26px; left: 26px; border-width: 0 0 3px 3px; }
-  .ret-br { bottom: 26px; right: 26px; border-width: 0 3px 3px 0; }
-
-  /* Zona de retrato (derecha) */
   .portrait-zone {
     position: absolute;
-    right: 28px;
-    top: 32px;
-    bottom: 24px;
-    width: 47%;
+    right: 24px;
+    top: 44px;
+    bottom: 0;
+    width: 48%;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     overflow: hidden;
     z-index: 3;
   }
   .ghost-silhouette {
     position: absolute;
-    right: 8%;
-    max-width: 104%;
-    max-height: 104%;
+    right: 6%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    opacity: 0.14;
-    filter: grayscale(100%) contrast(2) brightness(0.8);
-    transform: translate(-28px, 14px) scale(1.06);
+    opacity: 0.16;
+    filter: grayscale(100%) contrast(2) brightness(0.9);
+    transform: translate(-26px, 16px) scale(1.04);
   }
   .portrait {
     position: relative;
@@ -156,236 +123,179 @@
     object-fit: contain;
     object-position: {{ANCHOR_X}}% {{ANCHOR_Y}}%;
     transform: translate({{OFFSET_X}}px, {{OFFSET_Y}}px) scale({{SCALE}});
-    filter:
-      drop-shadow(-22px 18px 24px rgba(0, 0, 0, 0.92))
-      drop-shadow(0 0 32px {{ACCENT}}88);
+    filter: drop-shadow(-8px 0 0 #0A0A0A) drop-shadow(8px 0 0 #0A0A0A) drop-shadow(-14px 12px 0 {{ACCENT}});
   }
   .style-dreamy .portrait {
-    filter:
-      drop-shadow(0 0 44px {{ACCENT}}cc)
-      drop-shadow(0 0 18px rgba(255, 255, 255, 0.5));
+    filter: drop-shadow(0 0 38px {{ACCENT}}) drop-shadow(0 0 12px rgba(240, 237, 228, 0.55));
   }
   .style-glitch .portrait {
     filter:
-      drop-shadow(-10px 0 0 rgba(0, 240, 255, 0.48))
-      drop-shadow(10px 0 0 rgba(255, 36, 98, 0.48))
-      drop-shadow(-20px 18px 22px rgba(0, 0, 0, 0.92));
+      drop-shadow(-12px 0 0 rgba(0, 200, 255, 0.72))
+      drop-shadow(12px 0 0 rgba(255, 46, 67, 0.72))
+      drop-shadow(-8px 8px 0 #0A0A0A);
   }
-  .style-glitch .scanlines {
-    opacity: 0.35;
-  }
-  .scanlines {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 255, 255, 0.03) 3px,
-      rgba(255, 255, 255, 0.03) 4px
-    );
-    opacity: 0.14;
-    pointer-events: none;
-    z-index: 9;
-  }
-
-  /* Columna editorial táctica (izquierda) */
   .info-zone {
     position: absolute;
-    left: 72px;
-    top: 66px;
-    bottom: 72px;
+    left: 68px;
+    top: 72px;
+    bottom: 58px;
     width: 50%;
+    z-index: 6;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    z-index: 6;
-  }
-  .kicker-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
   }
   .kicker-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    display: inline-block;
     padding: 8px 18px;
     background: {{ACCENT}};
-    color: #070709;
-    font-size: 16px;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 5px 5px 0 #0A0A0A;
+    font-size: 18px;
     font-weight: 900;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  }
-  .kicker-code {
-    font-family: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: rgba(244, 244, 245, 0.65);
-    text-transform: uppercase;
+    transform: skewX(-8deg);
+    margin-bottom: 18px;
   }
   .title {
-    font-size: clamp(64px, 5vw, 94px);
+    font-size: 98px;
     font-weight: 900;
-    letter-spacing: -0.05em;
-    line-height: 0.92;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
     text-transform: uppercase;
-    background: linear-gradient(92deg, {{ACCENT}} 0%, #ffffff 48%, {{ACCENT}} 100%);
+    background: linear-gradient(90deg, {{ACCENT}} 0%, #F0EDE4 52%, {{ACCENT}} 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.95));
+    filter: drop-shadow(6px 6px 0 #0A0A0A);
+    margin-bottom: 20px;
   }
   .badges-row {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 22px;
   }
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 18px;
-    background: #121216;
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    border-left: 5px solid {{ACCENT}};
-    font-size: 19px;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #F0EDE4;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 4px 4px 0 #0A0A0A;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #f4f4f5;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   }
   .badge-key {
-    font-family: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
-    font-size: 13px;
+    padding: 2px 7px;
+    background: #0A0A0A;
     color: {{ACCENT}};
-    letter-spacing: 0.1em;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 15px;
   }
-  /* Módulo de texto de pasiva - chasis industrial ZZZ */
   .passive-panel {
-    margin-top: 28px;
-    position: relative;
-    background: rgba(12, 12, 16, 0.94);
-    border: 1.5px solid rgba(255, 255, 255, 0.18);
-    border-left: 8px solid {{ACCENT}};
-    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.82);
+    background: #F0EDE4;
+    color: #0A0A0A;
+    border: 5px solid #0A0A0A;
+    box-shadow: 10px 10px 0 {{ACCENT}};
+    margin: 26px 0;
   }
   .passive-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 13px 28px;
-    background: rgba(255, 255, 255, 0.045);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .passive-label {
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 0.16em;
+    padding: 12px 26px;
+    background: #0A0A0A;
+    color: #FFE000;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: {{ACCENT}};
-  }
-  .passive-node {
-    font-family: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(244, 244, 245, 0.55);
   }
   .passive-body {
     padding: 28px 32px 32px;
   }
   .passive-text {
-    font-size: 29px;
-    line-height: 1.48;
-    font-weight: 500;
-    color: #f8fafc;
+    font-size: 31px;
+    line-height: 1.44;
+    font-weight: 600;
+    color: #0A0A0A;
   }
-  .passive-text strong, .passive-text .hl {
-    color: {{ACCENT}};
+  .highlight-pct,
+  .highlight-duration {
+    background: #FFE000;
+    color: #0A0A0A;
+    padding: 1px 6px;
+    font-weight: 900;
+    border: 2px solid #0A0A0A;
+  }
+  .highlight-attribute {
+    color: #C2410C;
+    font-weight: 900;
+  }
+  .highlight-mechanic {
+    color: #0A0A0A;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-decoration-color: {{ACCENT}};
     font-weight: 800;
   }
   .footer-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 18px;
-    border-top: 2px solid rgba(255, 255, 255, 0.12);
+    padding-top: 16px;
+    border-top: 4px solid #F0EDE4;
   }
   .footer-left {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-family: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: rgba(244, 244, 245, 0.62);
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 800;
+    color: #F0EDE4;
     text-transform: uppercase;
   }
   .footer-hazard {
     width: 68px;
-    height: 10px;
-    background: repeating-linear-gradient(
-      -45deg,
-      {{ACCENT}},
-      {{ACCENT}} 8px,
-      transparent 8px,
-      transparent 16px
-    );
+    height: 12px;
+    background: repeating-linear-gradient(-45deg, {{ACCENT}}, {{ACCENT}} 10px, transparent 10px, transparent 20px);
   }
   .watermark {
     padding: 8px 18px;
-    background: #141419;
-    border: 1px solid {{ACCENT}}88;
-    font-size: 17px;
+    background: #FFE000;
+    color: #0A0A0A;
+    border: 4px solid #0A0A0A;
+    box-shadow: 4px 4px 0 #0A0A0A;
+    font-size: 18px;
     font-weight: 900;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: {{ACCENT}};
-    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  }
-  .halftone-global {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
-    background-size: 8px 8px;
-    mix-blend-mode: overlay;
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 10;
   }
   .film-grain {
     position: absolute;
     inset: 0;
-    opacity: 0.04;
+    opacity: 0.035;
     pointer-events: none;
-    z-index: 11;
+    z-index: 10;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   }
 </style>
 </head>
 <body>
   <div class="card style-{{STYLE}}">
-    <div class="hdd-grid"></div>
     <div class="bg-desat"></div>
-    <div class="bg-tint"></div>
-    <div class="bg-slash"></div>
+    <div class="accent-slab"></div>
     <div class="bg-wordmark">{{AGENT_NAME}}</div>
     <div class="halftone-bg"></div>
-    <div class="vignette"></div>
     {{OVERLAY_SVG}}
-
     <div class="top-hazard"></div>
-    <div class="reticle ret-tl"></div>
-    <div class="reticle ret-tr"></div>
-    <div class="reticle ret-bl"></div>
-    <div class="reticle ret-br"></div>
 
     <div class="portrait-zone">
       {{GHOST_HTML}}
@@ -394,10 +304,7 @@
 
     <div class="info-zone">
       <div>
-        <div class="kicker-row">
-          <div class="kicker-pill">H.D.D. // ARCHIVO TÁCTICO</div>
-          <div class="kicker-code">NEW ERIDU · UNIT SPEC</div>
-        </div>
+        <div class="kicker-pill">H.D.D. · Archivo de agente</div>
         <h1 class="title">{{AGENT_NAME}}</h1>
         <div class="badges-row">
           <span class="badge"><span class="badge-key">ATTR</span>{{ELEMENT}}</span>
@@ -408,8 +315,8 @@
 
       <div class="passive-panel">
         <div class="passive-header">
-          <span class="passive-label">NÚCLEO // PASIVA PRINCIPAL</span>
-          <span class="passive-node">CORE_SKILL.ES</span>
+          <span>Pasiva principal</span>
+          <span>CORE.ES</span>
         </div>
         <div class="passive-body">
           <p class="passive-text">{{PASSIVE_HTML}}</p>
@@ -419,14 +326,12 @@
       <div class="footer-bar">
         <div class="footer-left">
           <span class="footer-hazard"></span>
-          <span>PROXY INDEX // INFOGRAFÍA DETERMINISTA</span>
+          <span>New Eridu Inter-Knot Archive</span>
         </div>
         <div class="watermark">{{WATERMARK}}</div>
       </div>
     </div>
 
-    <div class="scanlines"></div>
-    <div class="halftone-global"></div>
     <div class="film-grain"></div>
   </div>
 </body>

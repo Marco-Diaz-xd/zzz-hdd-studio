@@ -1,7 +1,7 @@
 {
   "name": "zzz-hdd-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Open-source Zenless Zone Zero Spanish infographic generator, team synergy simulator, and beta diff tracker",
   "license": "MIT",
   "scripts": {

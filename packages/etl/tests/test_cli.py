@@ -39,9 +39,11 @@ class TestCliSyncMock:
             assert len(wengines) == 1
             assert wengines[0]["id"] == "WE01"
 
-    def test_sync_mock_sample_default_out(self):
+    def test_sync_mock_sample_default_out(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
         code = sync(version="mock-1.0", mock_sample=True)
         assert code == 0
+        assert (tmp_path / "apps" / "web" / "public" / "data" / "agents.json").is_file()
 
     def test_sync_mock_sample_creates_dirs(self):
         with tempfile.TemporaryDirectory() as td:
@@ -59,9 +61,11 @@ class TestCliSyncArgv:
             assert code == 0
             assert Path(out, "agents.json").is_file()
 
-    def test_main_sync_defaults(self):
+    def test_main_sync_defaults(self, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
         code = main(["sync", "--mock-sample"])
         assert code == 0
+        assert (tmp_path / "apps" / "web" / "public" / "data" / "agents.json").is_file()
 
 
 class TestCliInspect:

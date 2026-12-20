@@ -11,7 +11,7 @@ Open-source **Zenless Zone Zero** toolkit (**MIT**) for Spanish agent infographi
 | Capability | Manual Creator Workflow | ZZZ H.D.D. Studio |
 | :--- | :--- | :--- |
 | **Game Data & Beta Diffs** | Scraping HTML + manual copy-paste | **`zzz-etl`**: Versioned Nanoka API (`static.nanoka.cc`) + automated diff JSON |
-| **Spanish Localization** | Paid DeepL API | Official Spanish `TextMap` from `ZenlessData` (fallback dictionary included) |
+| **Spanish Localization** | Paid DeepL API | Official Spanish names/stats via EnkaNetwork `locs.json` (`es`) + optional `ZenlessData` `TextMap` (`--fetch-textmap`) |
 | **Portrait Centering** | Manual X/Y coordinates per screenshot | **`alpha_crop`**: Automatic alpha-channel bounding box & scale normalization |
 | **Text Highlighting** | Manual HTML `<span>` styling | Single-pass HTML-safe Spanish ZZZ token highlighter (Stats, DMG, Impact, Anomaly, etc.) |
 | **Thumbnail Styling** | Photoshop / Photopea manual layers | **`zzz-card`**: Editorial / Dreamy / Glitch modes, 3-tone metallic titles, halftones, film grain |
@@ -126,11 +126,13 @@ npm run dev
 When `apps/web/public/data/*.json` is populated via `zzz-etl sync`, the web UI automatically loads live roster/W-Engine/changelog datasets; otherwise it boots cleanly with the built-in sample roster so GitHub Pages always renders out of the box.
 
 #### Modules Included
-1. **Agentes (`AgentGrid`)**: Filter by attribute, specialty, and search query across names, factions, and Spanish passive text, then add directly to the team or open in the studio.
-2. **Simulador de Equipo 3/3 (`TeamSimulator`)**: Deterministic evaluation of **Additional Ability** triggers (`sameFaction`, `attributes`, `specialties`), active passive count (`activeCount / totalCount`), tactical role coverage (`dps`, `breakerOrAnomaly`, `supportOrDefense`), missing synergy hints, and ranked partner suggestions (`suggestPartners`).
-3. **Comparador W-Engine (`WEngineTable`)**: Sorts W-Engines by `atkBase` descending, calculates `deltaPct` against the base A-Rank reference (`55.2` at Lv.1 or `624` automatically at Lv.60), filters by tactical role (`dps`, `breakerOrAnomaly`, `supportOrDefense`), and displays secondary stats, Spanish effects, and recommended roles.
-4. **Beta Diff (`BetaChangelog`)**: Structured change tracking (`entityName`, `field`, `oldValue -> newValue`, `versionFrom -> versionTo`) with live alert banners that auto-dismiss informational notices after 5 seconds while keeping `breaking` changes pinned.
-5. **Studio Preview (`StudioPreview`)**: Live interactive browser preview for passive cards and `16:9` thumbnails (`editorial`, `dreamy`, `glitch`), adjustable halftone/grain/kerning sliders, browser **Canvas PNG export**, and exact `zzz-card` CLI command generator.
+1. **Agentes (`AgentGrid`)**: New Eridu zine cards with official EnkaNetwork accent colors and portraits (with clean monogram fallback), attribute/specialty/search filters, and a live **Mindscape M0 (B&W + focal accent) / M3+ (full color)** toggle.
+2. **Simulador de Equipo 3/3 (`TeamSimulator`)**: Deterministic evaluation of **Additional Ability** triggers (`sameFaction`, `attributes`, `specialties` including `Armorer`), active passive count (`activeCount / totalCount`), tactical role coverage (`dps`, `breakerOrAnomaly`, `supportOrDefense`), missing synergy hints, and ranked partner suggestions (`suggestPartners`).
+3. **Comparador W-Engine (`WEngineTable`)**: Sorts W-Engines by `atkBase` descending, calculates `deltaPct` against the base A-Rank reference (`55.2` at Lv.1 or `624` automatically at Lv.60), filters case/accent-insensitively by tactical role (including raw EN/ES types like `Cannon`, `Stun`, `Armorer`), and displays Spanish names/substats.
+4. **Beta Diff (`BetaChangelog`)**: Field-level `beta_diff` tracking without `dict`-vs-`dataclass` false positives, with severity-aware live alerts that auto-dismiss only `info` notices after 5 seconds while keeping `warning` and `breaking` alerts pinned.
+5. **Studio Preview (`StudioPreview`)**: Live interactive browser preview for passive cards and `16:9` thumbnails (`editorial`, `dreamy`, `glitch`), local PNG/WebP portrait & Mindscape M6 upload (drag-and-drop), editable W-Engine/Drive Discs pills, Mindscape M0/M3+ toggle, adjustable halftone/grain/kerning sliders, **1:1 browser Canvas PNG export**, and clean `zzz-card` CLI command generator.
+
+See [docs/VISUAL_DIRECTION_ZZZ.md](docs/VISUAL_DIRECTION_ZZZ.md) for the official ZZZ concept art and character art research backing the v1.0.0 redesign.
 
 ---
 
@@ -145,10 +147,11 @@ This repository contains **zero** copyrighted game sprites, portraits, icons, or
 
 ## GitHub Pages Deployment
 
-The included workflow [`.github/workflows/ci-and-pages.yml`](.github/workflows/ci-and-pages.yml) runs on every push to `main`:
+The included workflow [`.github/workflows/ci-and-pages.yml`](.github/workflows/ci-and-pages.yml) runs on every push to `main`, weekly schedule, and manual `workflow_dispatch`:
 1. `uv sync && uv run pytest -v`
-2. `npm ci && npm test -- --run && npm run build`
-3. Uploads `apps/web/dist` and deploys to **GitHub Pages** (`environment: github-pages`).
+2. `uv run zzz-etl sync --version latest --out apps/web/public/data --cache-dir .cache/nanoka` (non-blocking fallback to sample roster if external APIs are unavailable)
+3. `npm ci && npm test -- --run && npm run build`
+4. Uploads `apps/web/dist` and deploys to **GitHub Pages** (`environment: github-pages`).
 
 To enable deployment on a fork or new repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
 

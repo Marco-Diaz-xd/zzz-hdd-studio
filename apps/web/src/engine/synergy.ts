@@ -42,7 +42,7 @@ function matchesSpecialty(mateSpec: string, ruleSpec: string): boolean {
     aturdimiento: ["stun", "aturdimiento", "rompedor"],
     anomalía: ["anomaly", "anomalia", "anomalía"],
     auxiliar: ["support", "auxiliar", "apoyo", "soporte"],
-    defensa: ["defense", "defensa"],
+    defensa: ["defense", "defensa", "armorer", "armero"],
   };
   for (const group of Object.values(aliases)) {
     if (group.includes(s) && group.includes(r)) {
@@ -104,7 +104,7 @@ function classifyRole(specialty: string): keyof RoleCoverage | null {
   if (["stun", "aturdimiento", "anomaly", "anomalia", "anomalía"].includes(s)) {
     return "breakerOrAnomaly";
   }
-  if (["support", "auxiliar", "apoyo", "soporte", "defense", "defensa"].includes(s)) {
+  if (["support", "auxiliar", "apoyo", "soporte", "defense", "defensa", "armorer", "armero"].includes(s)) {
     return "supportOrDefense";
   }
   return null;

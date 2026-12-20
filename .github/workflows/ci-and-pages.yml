@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,24 +27,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: apps/web/package-lock.json
+      - name: Sync live ZZZ dataset (non-blocking fallback)
+        if: github.event_name != 'pull_request'
+        run: |
+          uv sync --quiet
+          uv run zzz-etl sync --version latest --out apps/web/public/data --cache-dir .cache/nanoka || \
+            echo "::warning::Live ETL sync failed; falling back to bundled sample roster."
       - working-directory: apps/web
         run: |
           npm ci
           npm test -- --run
           npm run build
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: apps/web/dist
 
   deploy:
     needs: [test-python, test-and-build-web]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
